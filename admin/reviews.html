@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Admin Dashboard - Art by Yuktii</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="admin-layout">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-shapes"></i>
+                    <span class="logo-text">ArtbyYuktii Admin</span>
+                </a>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item ">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="orders.html" class="menu-item ">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="payments.html" class="menu-item ">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Payments</span>
+                </a>
+                <a href="products.html" class="menu-item ">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Products</span>
+                </a>
+                <a href="customers.html" class="menu-item ">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                
+                <a href="analytics.html" class="menu-item ">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="shipping.html" class="menu-item ">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span>Shipping</span>
+                </a>
+                <a href="coupons.html" class="menu-item ">
+                    <i class="fa-solid fa-ticket"></i>
+                    <span>Coupons</span>
+                </a>
+                <a href="reviews.html" class="menu-item ">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Reviews</span>
+                </a>
+                
+                <div style="flex: 1;"></div>
+                
+                <a href="settings.html" class="menu-item ">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="../index.html" class="menu-item">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Storefront</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="toggle-sidebar" id="toggle-sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    
+                    <div class="search-bar">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <button class="icon-btn" title="Theme Toggle">
+                        <i class="fa-regular fa-moon"></i>
+                    </button>
+                    <button class="icon-btn" title="Notifications" style="position: relative;">
+                        <i class="fa-regular fa-bell"></i>
+                        <span style="position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; background: #EF4444; border-radius: 50%;"></span>
+                    </button>
+                    
+                    <div class="profile-dropdown">
+                        <div class="profile-avatar">Y</div>
+                        <div class="profile-info">
+                            <span class="profile-name">Yuktii</span>
+                            <span class="profile-role">Administrator</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; color: var(--text-tertiary); margin-left: 4px;"></i>
+                    </div>
+                </div>
+            </header>
+
+            
+            <div class="dashboard-scroll">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>Reviews</h1>
+                        <p>Read and respond to customer reviews.</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div class="table-card" style="padding: 24px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                            <div>
+                                <h3 style="font-size: 1rem; margin-bottom: 4px;">Aisha Sharma</h3>
+                                <div style="color: #fbbf24; font-size: 0.8rem;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            </div>
+                            <span style="font-size: 0.8rem; color: var(--text-tertiary);">Oct 25, 2026</span>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-bottom: 16px;">"The Golden Horizon canvas looks absolutely breathtaking in my living room. The texture and attention to detail are top-notch."</p>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="filter-btn" style="font-size: 0.8rem;"><i class="fa-solid fa-reply" style="margin-right: 6px;"></i>Reply</button>
+                            <button class="filter-btn" style="font-size: 0.8rem; background: var(--bg-card); color: var(--text-secondary);"><i class="fa-solid fa-eye-slash" style="margin-right: 6px;"></i>Hide</button>
+                        </div>
+                    </div>
+
+                    <div class="table-card" style="padding: 24px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                            <div>
+                                <h3 style="font-size: 1rem; margin-bottom: 4px;">Rohan Gupta</h3>
+                                <div style="color: #fbbf24; font-size: 0.8rem;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+                            </div>
+                            <span style="font-size: 0.8rem; color: var(--text-tertiary);">Oct 20, 2026</span>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-bottom: 16px;">"Packaging was very premium and shipping was fast. The monochrome whisper is subtle but very effective."</p>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="filter-btn" style="font-size: 0.8rem;"><i class="fa-solid fa-reply" style="margin-right: 6px;"></i>Reply</button>
+                            <button class="filter-btn" style="font-size: 0.8rem; background: var(--bg-card); color: var(--text-secondary);"><i class="fa-solid fa-eye-slash" style="margin-right: 6px;"></i>Hide</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Art by Yuktii</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="global.css?v=36">
+    <style>
+        body {
+            background: #f8f8f8;
+        }
+
+        /* ── Breadcrumb ── */
+        .breadcrumb {
+            padding: 1.2rem 3%;
+            font-size: 0.85rem;
+            color: #999;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+        }
+        .breadcrumb a { color: #555; text-decoration: none; }
+        .breadcrumb a:hover { color: #000; }
+        .breadcrumb span { margin: 0 0.4rem; }
+
+        /* ── Product Layout ── */
+        .product-detail-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        /* ── Left: Image Gallery ── */
+        .product-gallery {
+            position: sticky;
+            top: 130px;
+        }
+
+        .main-image-wrap {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 4px;
+            background: #fff;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+            margin-bottom: 1rem;
+        }
+
+        .main-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .main-image-wrap:hover img {
+            transform: scale(1.04);
+        }
+
+        .thumb-row {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+            flex-shrink: 0;
+        }
+
+        .thumb.active, .thumb:hover {
+            border-color: #000;
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ── Right: Product Info ── */
+        .product-info {
+            padding-top: 0.5rem;
+        }
+
+        .product-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            background: #111;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2px;
+            margin-bottom: 1.2rem;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 500;
+            color: #111;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-artist {
+            font-size: 0.95rem;
+            color: #777;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .product-artist span {
+            color: #111;
+            font-weight: 500;
+        }
+
+        .product-divider {
+            border: none;
+            border-top: 1px solid #e5e5e5;
+            margin: 1.5rem 0;
+        }
+
+        /* Price */
+        .product-price-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-price-now {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .product-price-was {
+            font-size: 1.1rem;
+            color: #aaa;
+            text-decoration: line-through;
+        }
+
+        .product-badge {
+            background: #111;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border-radius: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Details list */
+        .product-meta {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .product-meta li {
+            font-size: 0.9rem;
+            color: #555;
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .product-meta li strong {
+            color: #111;
+            min-width: 100px;
+        }
+
+        /* Description */
+        .product-desc {
+            font-size: 0.97rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Qty + CTA */
+        .product-cta {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .qty-row {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border: 1.5px solid #ddd;
+            border-radius: 4px;
+            width: fit-content;
+        }
+
+        .qty-row button {
+            width: 42px;
+            height: 42px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #333;
+            transition: background 0.2s;
+        }
+
+        .qty-row button:hover { background: #f3f3f3; }
+
+        .qty-row span {
+            width: 44px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 500;
+            border-left: 1.5px solid #ddd;
+            border-right: 1.5px solid #ddd;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 1rem;
+            background: #111;
+            color: #fff;
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.25s, transform 0.15s;
+        }
+
+        .btn-add-cart:hover {
+            background: #333;
+            transform: translateY(-1px);
+        }
+
+        .btn-buy-now {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            color: #111;
+            border: 1.5px solid #111;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .btn-buy-now:hover {
+            background: #111;
+            color: #fff;
+        }
+
+        .wishlist-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #555;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            width: fit-content;
+        }
+
+        .wishlist-row:hover { color: #000; }
+        .wishlist-row i { font-size: 1rem; }
+
+        /* Shipping info */
+        .shipping-info {
+            margin-top: 2rem;
+            padding: 1.2rem;
+            background: #fff;
+            border: 1px solid #ebebeb;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .shipping-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.88rem;
+            color: #444;
+        }
+
+        .shipping-item i {
+            font-size: 1rem;
+            color: #111;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* ── Related Section ── */
+        .related-section {
+            max-width: 1500px;
+            margin: 0 auto 4rem;
+            padding: 0 2%;
+        }
+
+        .related-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #111;
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 8px 8px 0 0;
+        }
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .card-image img:hover {
+            transform: scale(1.04);
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .product-gallery { position: static; }
+            .related-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="main-header" id="header">
+        <div class="header-top">
+            <div class="header-search">
+                <i class="fas fa-search" style="font-size: 0.9rem;"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="header-actions">
+                <a href="#login" class="login-link"><i class="fas fa-circle-user" style="margin-right: 0.4rem; font-size: 1.3rem;"></i> Log In</a>
+                <a href="cart.html" class="cart-icon" id="header-cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+        <div class="header-bottom">
+            <a href="index.html" class="logo">
+                <span class="logo-text" style="font-family: 'Google Sans', 'Product Sans', 'DM Sans', sans-serif; letter-spacing: 2px; font-weight: bold; text-transform: uppercase; font-size: 2.2rem;">ARTBYYUKTI</span>
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-links" style="font-family: 'Google Sans', 'Product Sans', 'DM Sans', sans-serif; font-size: 1.25rem;">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="originals.html">Originals</a></li>
+                    <li><a href="index.html#gallery">Fridge Magnets</a></li>
+                    <li><a href="index.html#about">About Me</a></li>
+                    <li><a href="index.html#contact">Contact Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="originals.html">Originals</a>
+        <span>›</span>
+        <span id="breadcrumb-title">Artwork</span>
+    </div>
+
+    <!-- Product Detail -->
+    <div class="product-detail-wrapper">
+
+        <!-- LEFT: Gallery -->
+        <div class="product-gallery">
+            <div class="main-image-wrap">
+                <img id="main-product-img" src="" alt="Artwork">
+            </div>
+            <div class="thumb-row" id="thumb-row">
+                <!-- Thumbnails injected by JS -->
+            </div>
+
+            <!-- Shipping info below image on left -->
+            <div class="shipping-info" style="margin-top: 1.5rem;">
+                <div class="shipping-item">
+                    <i class="fas fa-truck"></i>
+                    <span>Free shipping across India · Delivered in 5–7 days</span>
+                </div>
+                <div class="shipping-item">
+                    <i class="fas fa-shield-halved"></i>
+                    <span>Secure packaging · Artwork insured in transit</span>
+                </div>
+                <div class="shipping-item">
+                    <i class="fas fa-rotate-left"></i>
+                    <span>7-day easy return policy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Info -->
+        <div class="product-info">
+            <span class="product-tag">Original Artwork</span>
+            <h1 class="product-title" id="detail-title">Artwork Title</h1>
+            <p class="product-artist">By <span>Yuktii</span> · Oil on Canvas</p>
+
+            <hr class="product-divider">
+
+            <div class="product-price-row">
+                <span class="product-price-now" id="detail-price">₹0</span>
+                <span class="product-price-was" id="detail-was"></span>
+                <span class="product-badge" id="detail-badge" style="display:none;">SALE</span>
+            </div>
+
+            <ul class="product-meta">
+                <li><strong>Medium</strong> Oil on Canvas</li>
+                <li><strong>Size</strong> 24 × 36 inches</li>
+                <li><strong>Style</strong> <span id="detail-style">Abstract</span></li>
+                <li><strong>Framed</strong> Unframed (framing available)</li>
+                <li><strong>Certificate</strong> Includes Certificate of Authenticity</li>
+            </ul>
+
+            <p class="product-desc" id="detail-desc">
+                A beautifully crafted original painting, made with care and passion.
+            </p>
+
+            <hr class="product-divider">
+
+            <div class="product-cta">
+                <div style="display:flex; gap: 1rem; align-items: center;">
+                    <div class="qty-row">
+                        <button onclick="changeQty(-1)">−</button>
+                        <span id="qty-val">1</span>
+                        <button onclick="changeQty(1)">+</button>
+                    </div>
+                    <span style="font-size:0.85rem; color:#999;">Only 1 available</span>
+                </div>
+                <!-- Add to Cart + Buy Now on same line -->
+                <div style="display:flex; gap: 1rem;">
+                    <button class="btn-add-cart" onclick="addToCart()" style="flex:1;">
+                        <i class="fas fa-shopping-cart" style="margin-right: 0.5rem;"></i> Add to Cart
+                    </button>
+                    <button class="btn-buy-now" style="flex:1;">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Works -->
+    <div class="related-section">
+        <h2 class="related-title">You May Also Like</h2>
+        <div class="originals-grid" id="related-grid" style="margin-bottom: 0;">
+            <!-- Injected by JS -->
+        </div>
+    </div>
+
+    <!-- Animated Footer -->
+    <footer class="animated-footer">
+        <div class="bubbles">
+            <div class="bubble"></div><div class="bubble"></div>
+            <div class="bubble"></div><div class="bubble"></div>
+            <div class="bubble"></div><div class="bubble"></div>
+            <div class="bubble"></div><div class="bubble"></div>
+        </div>
+        <div class="footer-content" style="position: relative; z-index: 2; text-align: center;">
+            <h2 style="color: white; margin-bottom: 10px; font-family: 'Playfair Display', serif;">Art by Yuktii</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 20px;">Crafting luxurious minimalism with a touch of gold.</p>
+            <div class="footer-socials" style="margin-bottom: 20px;">
+                <a href="#" style="color: white; font-size: 1.5rem; margin: 0 10px;"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" style="color: white; font-size: 1.5rem; margin: 0 10px;"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" style="color: white; font-size: 1.5rem; margin: 0 10px;"><i class="fa-brands fa-pinterest-p"></i></a>
+            </div>
+            <p class="copyright" style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">&copy; 2026 Art by Yuktii. All Rights Reserved.</p>
+        </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script>
+        // ── All artworks data ──
+        const artworks = [
+            { id: 1, title: "Golden Bloom",      price: 35000, was: 45000, desc: "An abstract acrylic on canvas adorned with gold leaf detailing. This piece radiates warmth and opulence, capturing the essence of nature in full bloom through bold strokes and layered textures.", style: "Abstract", img: "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 2, title: "Serenity",           price: 28000, was: null,  desc: "A calm, soothing blend of blue and white hues that invites the viewer into a world of quiet contemplation. Each brushstroke is deliberate, creating a sense of peaceful stillness.", style: "Minimalist", img: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 3, title: "Midnight Thoughts",  price: 25000, was: 32000, desc: "Deep textured minimalism exploring the interplay of light and shadow. Created during late-night studio sessions, this work captures introspective moments rendered in dark, brooding tones.", style: "Minimalist", img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 4, title: "Ocean Breeze",       price: 18000, was: null,  desc: "A vibrant abstract capturing the eternal motion of ocean waves. The dynamic composition draws the eye across the canvas, evoking the freedom and energy of the open sea.", style: "Abstract", img: "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 5, title: "Ember Glow",         price: 42000, was: 50000, desc: "Warm tones layered to perfection — this piece radiates heat and passion. Inspired by the hypnotic beauty of embers dying in a fireplace, each layer adds depth and intensity.", style: "Abstract", img: "https://images.unsplash.com/photo-1549887534-1541e9326642?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 6, title: "Forest Whispers",    price: 29000, was: null,  desc: "Green and gold textures blending to evoke the quiet magic of deep forests. This piece captures the dappled light filtering through ancient trees, whispering stories of nature.", style: "Nature", img: "https://images.unsplash.com/photo-1533158326339-7f3cf2404354?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 7, title: "Crimson Dream",      price: 22000, was: null,  desc: "Expressive fluid art in bold red and black. This work channels raw emotion through dramatic contrasts, creating a visceral visual experience that lingers long after viewing.", style: "Expressionist", img: "https://images.unsplash.com/photo-1563291074-2bf8677ac0e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 8, title: "Starlight Sky",      price: 31000, was: null,  desc: "Mesmerizing deep blues and shimmering star-like highlights. Painted during a clear night under an open sky, this work is a love letter to the cosmos and the wonder it inspires.", style: "Nature", img: "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 9, title: "Monochrome Path",    price: 19000, was: null,  desc: "A striking black and white minimalist piece that follows a single, deliberate path across the canvas. The stark contrast creates a powerful visual rhythm and a sense of purposeful direction.", style: "Minimalist", img: "https://images.unsplash.com/photo-1550684376-efcbd6e3f031?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 10, title: "Urban Chaos",       price: 24500, was: 30000, desc: "An abstract geometric layout with bold, contrasting colors capturing the frenetic energy of city life. Each geometric form represents a story within the urban tapestry.", style: "Geometric", img: "https://images.unsplash.com/photo-1506812753303-085e3343d2c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 11, title: "Silent Mountain",   price: 38000, was: null,  desc: "A landscape interpretation focusing on rich texture and quiet grandeur. The mountain stands as a timeless witness to the passage of seasons, rendered with layers of paint that mirror its ancient strata.", style: "Landscape", img: "https://images.unsplash.com/photo-1582201942988-13e60e4556ee?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 12, title: "Morning Dew",       price: 26000, was: null,  desc: "Soft, light pastel tones that bring a sense of gentle tranquility to any space. Inspired by the quiet magic of early mornings — the world freshly washed, still and full of possibility.", style: "Nature", img: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+        ];
+
+        // ── Load product from URL param ──
+        const params = new URLSearchParams(window.location.search);
+        const id = parseInt(params.get('id')) || 1;
+        const art = artworks.find(a => a.id === id) || artworks[0];
+
+        // Populate page
+        document.title = art.title + " - Art by Yuktii";
+        document.getElementById('breadcrumb-title').textContent = art.title;
+        document.getElementById('detail-title').textContent = art.title;
+        document.getElementById('detail-price').textContent = '₹' + art.price.toLocaleString('en-IN');
+        document.getElementById('detail-desc').textContent = art.desc;
+        document.getElementById('detail-style').textContent = art.style;
+        document.getElementById('main-product-img').src = art.img;
+
+        if (art.was) {
+            document.getElementById('detail-was').textContent = '₹' + art.was.toLocaleString('en-IN');
+            document.getElementById('detail-badge').style.display = 'inline-block';
+            const pct = Math.round((1 - art.price / art.was) * 100);
+            document.getElementById('detail-badge').textContent = pct + '% OFF';
+        }
+
+        // Thumbnails (same image shown at 3 angles as demo)
+        const thumbRow = document.getElementById('thumb-row');
+        [art.img, art.img.replace('w=800', 'w=400'), art.img.replace('w=800', 'w=600')].forEach((src, i) => {
+            const t = document.createElement('div');
+            t.className = 'thumb' + (i === 0 ? ' active' : '');
+            t.innerHTML = `<img src="${src}" alt="View ${i+1}">`;
+            t.onclick = () => {
+                document.getElementById('main-product-img').src = src;
+                document.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+                t.classList.add('active');
+            };
+            thumbRow.appendChild(t);
+        });
+
+        // Related works
+        const related = artworks.filter(a => a.id !== id).slice(0, 4);
+        const relGrid = document.getElementById('related-grid');
+        related.forEach(r => {
+            relGrid.innerHTML += `
+                <a class="original-card" href="product-detail.html?id=${r.id}" style="text-decoration:none; display:block;">
+                    <div class="card-image" style="position: relative; overflow: hidden;">
+                        <img src="${r.img}" alt="${r.title}">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">${r.title}</h3>
+                        <p class="card-price"><span class="discount-price">₹${r.price.toLocaleString('en-IN')}</span></p>
+                    </div>
+                </a>`;
+        });
+
+        // Qty
+        let qty = 1;
+        function changeQty(d) {
+            qty = Math.max(1, qty + d);
+            document.getElementById('qty-val').textContent = qty;
+        }
+
+        // Add to cart
+        let cartItemCount = 0;
+        function addToCart() {
+            const btn = document.querySelector('.btn-add-cart');
+            const cartIcon = document.getElementById('header-cart-icon');
+            const cartCountEl = document.querySelector('.cart-count');
+            
+            const btnRect = btn.getBoundingClientRect();
+            const cartRect = cartIcon.getBoundingClientRect();
+            
+            // Create flying item
+            const flyingItem = document.createElement('div');
+            flyingItem.className = 'flying-item';
+            flyingItem.textContent = '+' + qty; // add the selected quantity!
+            
+            // Start at button center
+            flyingItem.style.left = (btnRect.left + btnRect.width / 2 - 17.5) + 'px';
+            flyingItem.style.top = (btnRect.top + btnRect.height / 2 - 17.5) + 'px';
+            document.body.appendChild(flyingItem);
+            
+            // Trigger animation
+            requestAnimationFrame(() => {
+                const deltaX = (cartRect.left + cartRect.width / 2) - (btnRect.left + btnRect.width / 2);
+                const deltaY = (cartRect.top + cartRect.height / 2) - (btnRect.top + btnRect.height / 2);
+                flyingItem.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(0.6)`;
+            });
+            
+            btn.innerHTML = '✓ Added!';
+            btn.style.background = '#333';
+            
+            setTimeout(() => {
+                flyingItem.remove();
+                cartItemCount += qty;
+                if (cartCountEl) {
+                    cartCountEl.textContent = cartItemCount;
+                    cartCountEl.classList.add('active');
+                }
+                
+                // Jiggle cart icon
+                cartIcon.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    cartIcon.style.transform = 'scale(1)';
+                }, 200);
+                
+                btn.innerHTML = '<i class="fas fa-shopping-cart" style="margin-right:0.5rem;"></i> Add to Cart';
+                btn.style.background = '#111';
+            }, 1500);
+        }
+
+        // Wishlist
+        function toggleWishlist(el) {
+            const icon = el.querySelector('i');
+            const txt = el.querySelector('span');
+            if (icon.classList.contains('fa-regular')) {
+                icon.classList.replace('fa-regular', 'fa-solid');
+                txt.textContent = 'Saved to Wishlist';
+                el.style.color = '#000';
+            } else {
+                icon.classList.replace('fa-solid', 'fa-regular');
+                txt.textContent = 'Add to Wishlist';
+                el.style.color = '';
+            }
+        }
+
+        // Lenis smooth scroll
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+    </script>
+</body>
+</html>

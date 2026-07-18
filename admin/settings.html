@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Admin Dashboard - Art by Yuktii</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="admin-layout">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-shapes"></i>
+                    <span class="logo-text">ArtbyYuktii Admin</span>
+                </a>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item ">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="orders.html" class="menu-item ">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="payments.html" class="menu-item ">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Payments</span>
+                </a>
+                <a href="products.html" class="menu-item ">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Products</span>
+                </a>
+                <a href="customers.html" class="menu-item ">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                
+                <a href="analytics.html" class="menu-item ">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="shipping.html" class="menu-item ">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span>Shipping</span>
+                </a>
+                <a href="coupons.html" class="menu-item ">
+                    <i class="fa-solid fa-ticket"></i>
+                    <span>Coupons</span>
+                </a>
+                <a href="reviews.html" class="menu-item ">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Reviews</span>
+                </a>
+                
+                <div style="flex: 1;"></div>
+                
+                <a href="settings.html" class="menu-item ">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="../index.html" class="menu-item">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Storefront</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="toggle-sidebar" id="toggle-sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    
+                    <div class="search-bar">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <button class="icon-btn" title="Theme Toggle">
+                        <i class="fa-regular fa-moon"></i>
+                    </button>
+                    <button class="icon-btn" title="Notifications" style="position: relative;">
+                        <i class="fa-regular fa-bell"></i>
+                        <span style="position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; background: #EF4444; border-radius: 50%;"></span>
+                    </button>
+                    
+                    <div class="profile-dropdown">
+                        <div class="profile-avatar">Y</div>
+                        <div class="profile-info">
+                            <span class="profile-name">Yuktii</span>
+                            <span class="profile-role">Administrator</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; color: var(--text-tertiary); margin-left: 4px;"></i>
+                    </div>
+                </div>
+            </header>
+
+            
+            <div class="dashboard-scroll">
+                <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div class="page-title">
+                        <h1>Settings</h1>
+                        <p>Configure your store preferences.</p>
+                    </div>
+                    <button class="btn-premium" style="padding: 10px 20px; font-size: 0.9rem;">Save Changes</button>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 250px 1fr; gap: 32px;">
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button class="filter-btn active" style="text-align: left; border: none; box-shadow: none; background: transparent; padding: 12px 16px;">General</button>
+                        <button class="filter-btn" style="text-align: left; border: none; box-shadow: none; background: transparent; padding: 12px 16px; color: var(--text-secondary);">Tax & Shipping</button>
+                        <button class="filter-btn" style="text-align: left; border: none; box-shadow: none; background: transparent; padding: 12px 16px; color: var(--text-secondary);">Notifications</button>
+                        <button class="filter-btn" style="text-align: left; border: none; box-shadow: none; background: transparent; padding: 12px 16px; color: var(--text-secondary);">Account</button>
+                    </div>
+                    
+                    <div class="table-card" style="padding: 32px;">
+                        <h2 style="font-size: 1.2rem; font-weight: 600; margin-bottom: 24px;">Store Details</h2>
+                        
+                        <div style="margin-bottom: 24px;">
+                            <label style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 8px;">Store Name</label>
+                            <input type="text" value="Art by Yuktii" style="width: 100%; padding: 10px 14px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 0.9rem; background: var(--bg-main);">
+                        </div>
+                        
+                        <div style="margin-bottom: 24px;">
+                            <label style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 8px;">Contact Email</label>
+                            <input type="email" value="contact@artbyyuktii.com" style="width: 100%; padding: 10px 14px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 0.9rem; background: var(--bg-main);">
+                        </div>
+                        
+                        <div style="margin-bottom: 24px;">
+                            <label style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 8px;">Store Currency</label>
+                            <select style="width: 100%; padding: 10px 14px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 0.9rem; background: var(--bg-main);">
+                                <option>INR (₹)</option>
+                                <option>USD ($)</option>
+                                <option>EUR (€)</option>
+                            </select>
+                        </div>
+                        
+                        <div style="margin-bottom: 0;">
+                            <label style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 8px;">Maintenance Mode</label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--text-secondary); cursor: pointer;">
+                                <input type="checkbox">
+                                Disable storefront access
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

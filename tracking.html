@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - Art by Yuktii</title>
+    <!-- Google Fonts for Premium Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="global.css?v=36">
+    <!-- Checkout CSS -->
+    <link rel="stylesheet" href="checkout.css">
+    
+    <style>
+        .tracking-header {
+            text-align: left;
+            margin-bottom: 2.5rem;
+        }
+
+        .tracking-header h1 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .tracking-header p {
+            color: var(--premium-gray);
+            font-size: 1.1rem;
+        }
+
+        .order-meta {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 3rem;
+            border: 1px solid var(--premium-light-gray);
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-item span {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .meta-item strong {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--premium-black);
+        }
+
+        /* Premium Tracking Timeline */
+        .tracking-timeline {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5rem;
+            padding: 0 10px;
+        }
+
+        /* The continuous line */
+        .tracking-timeline::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 5%;
+            right: 5%;
+            height: 2px;
+            background: var(--premium-light-gray);
+            z-index: 1;
+        }
+
+        /* The active progress line */
+        .tracking-timeline::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 5%;
+            width: 50%; /* 50% for Shipped state */
+            height: 2px;
+            background: var(--premium-black);
+            z-index: 2;
+            transition: width 1s ease-in-out;
+        }
+
+        .tracking-step {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            border: 2px solid var(--premium-light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 12px;
+            transition: all 0.4s ease;
+        }
+
+        /* Active and Completed Steps */
+        .tracking-step.completed .step-icon {
+            background: var(--premium-black);
+            border-color: var(--premium-black);
+            color: #fff;
+        }
+
+        .tracking-step.active .step-icon {
+            border-color: var(--premium-black);
+            color: var(--premium-black);
+            box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #aaa;
+            white-space: nowrap;
+        }
+
+        .tracking-step.completed .step-label,
+        .tracking-step.active .step-label {
+            color: var(--premium-black);
+            font-weight: 600;
+        }
+        
+        .step-date {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 5px;
+            white-space: nowrap;
+        }
+
+        /* Moving Truck Animation */
+        .delivery-truck-animation {
+            position: relative;
+            height: 55px;
+            margin: 0rem 0;
+            border-bottom: 2px dashed var(--premium-light-gray);
+            overflow: hidden;
+            margin-top: -10px;
+        }
+
+        .truck-wrapper {
+            position: absolute;
+            bottom: 0;
+            left: -100px;
+            animation: driveTruck 10s linear infinite;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .truck-icon {
+            font-size: 3.5rem;
+            color: var(--premium-black);
+        }
+
+        .dust {
+            width: 8px;
+            height: 8px;
+            background: #ccc;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 5px;
+            left: -15px;
+            opacity: 0;
+            animation: dustFloat 10s linear infinite;
+        }
+        
+        .dust2 {
+            left: -30px;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes driveTruck {
+            0% { left: -10%; }
+            100% { left: 110%; }
+        }
+
+        @keyframes dustFloat {
+            0% { opacity: 0; transform: scale(1) translateY(0); }
+            10% { opacity: 0.6; transform: scale(1.5) translateY(-10px); }
+            15% { opacity: 0; transform: scale(2) translateY(-20px); }
+            100% { opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .tracking-timeline {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2rem;
+                padding-left: 2rem;
+            }
+            
+            .tracking-timeline::before {
+                top: 0;
+                bottom: 0;
+                left: 45px;
+                width: 2px;
+                height: auto;
+            }
+
+            .tracking-timeline::after {
+                top: 0;
+                left: 45px;
+                width: 2px;
+                height: 50%;
+            }
+
+            .tracking-step {
+                flex-direction: row;
+                width: 100%;
+                text-align: left;
+            }
+
+            .step-icon {
+                margin-bottom: 0;
+                margin-right: 20px;
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="premium-theme">
+
+    <!-- Solid Two-Tier Header -->
+    <header class="main-header scrolled" id="header" style="position: fixed; top: 0; width: 100%; z-index: 1000;">
+        <div class="header-top">
+            <div class="header-search">
+                <i class="fas fa-search" style="font-size: 0.9rem;"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="header-actions">
+                <a href="index.html#login" class="login-link"><i class="fas fa-circle-user" style="margin-right: 0.4rem; font-size: 1.3rem;"></i> Log In</a>
+                <a href="cart.html" class="cart-icon" id="header-cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+            </div>
+        </div>
+        <div class="header-bottom">
+            <a href="index.html" class="logo">
+                <span class="logo-text" style="font-family: 'Google Sans', 'Product Sans', 'DM Sans', sans-serif; letter-spacing: 2px; font-weight: bold; text-transform: uppercase; font-size: 2.2rem;">ARTBYYUKTI</span>
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-links" style="font-family: 'Google Sans', 'Product Sans', 'DM Sans', sans-serif; font-size: 1.25rem;">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="originals.html">Originals</a></li>
+                    <li><a href="index.html#gallery">Fridge Magnets</a></li>
+                    <li><a href="index.html#about">About Me</a></li>
+                    <li><a href="index.html#contact">Contact Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="checkout-wrapper">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb" style="padding: 1rem 5%; font-size: 0.85rem; color: #999;">
+            <a href="index.html" style="color: #555; text-decoration: none;">Home</a>
+            <span style="margin: 0 0.4rem;">›</span>
+            <span style="color: #000;">Track Order</span>
+        </div>
+
+        <!-- Moving Truck Animation (Full Width) -->
+        <div style="width: 100%; overflow: hidden; background: transparent; padding-top: 1rem; margin-bottom: 0rem;">
+            <div class="delivery-truck-animation" style="width: 100vw; margin-left: calc(-50vw + 50%); margin-bottom: 0; border-bottom: 2px dashed var(--premium-light-gray);">
+                <div class="truck-wrapper">
+                    <i class="fa-solid fa-truck truck-icon"></i>
+                    <div class="dust"></div>
+                    <div class="dust dust2"></div>
+                </div>
+            </div>
+        </div>
+
+        <main class="checkout-container" style="padding-top: 0;">
+            
+            <!-- Left Side: Tracking Info -->
+            <div class="checkout-main" style="max-height: none; overflow: visible;">
+                
+                <div class="tracking-header">
+                    <h1>Track Your Masterpiece</h1>
+                    <p>Your beautiful artwork is on its way to you.</p>
+                </div>
+
+                <div class="order-meta">
+                    <div class="meta-item">
+                        <span>Order Number</span>
+                        <strong>#AY-892401</strong>
+                    </div>
+                    <div class="meta-item" style="border-left: 1px solid var(--premium-light-gray); padding-left: 2rem;">
+                        <span>Expected Delivery</span>
+                        <strong>24 July 2026</strong>
+                    </div>
+                </div>
+
+                <!-- Premium Timeline -->
+                <div class="tracking-timeline">
+                    <div class="tracking-step completed">
+                        <div class="step-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                        <div class="step-label">Order Placed</div>
+                        <div class="step-date">18 Jul, 10:00 AM</div>
+                    </div>
+                    
+                    <div class="tracking-step completed">
+                        <div class="step-icon"><i class="fa-solid fa-box-open"></i></div>
+                        <div class="step-label">Packed</div>
+                        <div class="step-date">19 Jul, 02:30 PM</div>
+                    </div>
+                    
+                    <div class="tracking-step active">
+                        <div class="step-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                        <div class="step-label">Shipped</div>
+                        <div class="step-date">In Transit</div>
+                    </div>
+                    
+                    <div class="tracking-step">
+                        <div class="step-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                        <div class="step-label">Out for Delivery</div>
+                        <div class="step-date">Pending</div>
+                    </div>
+                    
+                    <div class="tracking-step">
+                        <div class="step-icon"><i class="fa-solid fa-gift"></i></div>
+                        <div class="step-label">Delivered</div>
+                        <div class="step-date">Pending</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Side: Order Summary -->
+            <div class="checkout-sidebar">
+                <div class="summary-card" style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); border: 1px solid var(--premium-light-gray);">
+                    <h2 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 1.5rem;">Order Summary</h2>
+                    
+                    <!-- Items will be injected here via JS -->
+                    <div id="summary-items" style="display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--premium-light-gray); padding-bottom: 2rem;">
+                        <!-- Cart items injected by JS -->
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>₹100</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Paid</span>
+                        <span id="summary-total">₹0</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Animated Footer -->
+    <footer class="animated-footer">
+        <div class="bubbles">
+            <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+            <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+        </div>
+
+        <div class="footer-content" style="position: relative; z-index: 2; text-align: center;">
+            <h2 style="color: white; margin-bottom: 10px; font-family: 'Playfair Display', serif;">Art by Yuktii</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 20px;">Crafting luxurious minimalism with a touch of gold.</p>
+            <div class="footer-socials" style="margin-bottom: 20px;">
+                <a href="#" style="color: white; font-size: 1.5rem; margin: 0 10px; transition: transform 0.3s ease;"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" style="color: white; font-size: 1.5rem; margin: 0 10px; transition: transform 0.3s ease;"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" style="color: white; font-size: 1.5rem; margin: 0 10px; transition: transform 0.3s ease;"><i class="fa-brands fa-pinterest-p"></i></a>
+            </div>
+            <p class="copyright" style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">&copy; 2026 Art by Yuktii. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Sticky Socials -->
+    <div class="sticky-socials visible">
+        <a href="#" class="social-btn instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-btn whatsapp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" class="social-btn email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="#" class="social-btn phone" title="Phone"><i class="fa-solid fa-phone"></i></a>
+    </div>
+
+    <script src="script.js?v=34"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let total = 0;
+            const summaryItemsEl = document.getElementById('summary-items');
+            
+            cart.forEach(item => {
+                total += (item.price * item.qty);
+                const div = document.createElement('div');
+                div.style.display = 'flex';
+                div.style.gap = '1rem';
+                div.style.alignItems = 'center';
+                div.innerHTML = `
+                    <img src="${item.imgSrc}" alt="${item.title}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 500; font-size: 0.95rem; font-family: var(--font-serif);">${item.title}</div>
+                        <div style="font-size: 0.8rem; color: var(--premium-gray);">Qty: ${item.qty}</div>
+                    </div>
+                    <div style="font-weight: 600; font-size: 0.95rem;">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+                `;
+                summaryItemsEl.appendChild(div);
+            });
+            
+            document.getElementById('summary-subtotal').textContent = '₹' + total.toLocaleString('en-IN');
+            document.getElementById('summary-total').textContent = '₹' + (total + 100).toLocaleString('en-IN');
+        });
+    </script>
+</body>
+</html>

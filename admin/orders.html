@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Admin Dashboard - Art by Yuktii</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="admin-layout">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-shapes"></i>
+                    <span class="logo-text">ArtbyYuktii Admin</span>
+                </a>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item ">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="orders.html" class="menu-item ">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="payments.html" class="menu-item ">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Payments</span>
+                </a>
+                <a href="products.html" class="menu-item ">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Products</span>
+                </a>
+                <a href="customers.html" class="menu-item ">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                
+                <a href="analytics.html" class="menu-item ">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="shipping.html" class="menu-item ">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span>Shipping</span>
+                </a>
+                <a href="coupons.html" class="menu-item ">
+                    <i class="fa-solid fa-ticket"></i>
+                    <span>Coupons</span>
+                </a>
+                <a href="reviews.html" class="menu-item ">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Reviews</span>
+                </a>
+                
+                <div style="flex: 1;"></div>
+                
+                <a href="settings.html" class="menu-item ">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="../index.html" class="menu-item">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Storefront</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="toggle-sidebar" id="toggle-sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    
+                    <div class="search-bar">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <button class="icon-btn" title="Theme Toggle">
+                        <i class="fa-regular fa-moon"></i>
+                    </button>
+                    <button class="icon-btn" title="Notifications" style="position: relative;">
+                        <i class="fa-regular fa-bell"></i>
+                        <span style="position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; background: #EF4444; border-radius: 50%;"></span>
+                    </button>
+                    
+                    <div class="profile-dropdown">
+                        <div class="profile-avatar">Y</div>
+                        <div class="profile-info">
+                            <span class="profile-name">Yuktii</span>
+                            <span class="profile-role">Administrator</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; color: var(--text-tertiary); margin-left: 4px;"></i>
+                    </div>
+                </div>
+            </header>
+
+            
+            <!-- Scrollable Dashboard Area -->
+            <div class="dashboard-scroll">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>Orders</h1>
+                        <p>Manage your orders and fulfillments here.</p>
+                    </div>
+                </div>
+                
+                <div class="view-controls">
+                    <div class="filters-group">
+                        <button class="filter-btn active" data-filter="all">All Orders</button>
+                        <button class="filter-btn" data-filter="new">New</button>
+                        <button class="filter-btn" data-filter="shipped">Shipped</button>
+                        <button class="filter-btn" data-filter="delivered">Delivered</button>
+                    </div>
+                    
+                    <div class="view-toggle">
+                        <button class="view-btn active" id="btn-table-view" title="Table View"><i class="fa-solid fa-list"></i></button>
+                        <button class="view-btn" id="btn-grid-view" title="Grid View"><i class="fa-solid fa-grip"></i></button>
+                    </div>
+                </div>
+
+                <!-- Table View -->
+                <div class="table-card active" id="view-table">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 500;">#ORD-9021</td>
+                                <td>
+                                    <div style="font-weight: 500; color: var(--text-primary);">Aisha Sharma</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-tertiary);">aisha@example.com</div>
+                                </td>
+                                <td>Oct 24, 2026</td>
+                                <td>
+                                    <select class="status-select new" onchange="updateStatusColor(this)">
+                                        <option value="new" selected>New Order</option>
+                                        <option value="processing">Packed</option>
+                                        <option value="shipped">Shipped</option>
+                                        <option value="delivered">Delivered</option>
+                                    </select>
+                                </td>
+                                <td style="font-weight: 500;">₹15,000</td>
+                                <td><button class="icon-btn"><i class="fa-solid fa-ellipsis"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">#ORD-9020</td>
+                                <td>
+                                    <div style="font-weight: 500; color: var(--text-primary);">Rohan Gupta</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-tertiary);">rohan.g@example.com</div>
+                                </td>
+                                <td>Oct 23, 2026</td>
+                                <td>
+                                    <select class="status-select processing" onchange="updateStatusColor(this)">
+                                        <option value="new">New Order</option>
+                                        <option value="processing" selected>Packed</option>
+                                        <option value="shipped">Shipped</option>
+                                        <option value="delivered">Delivered</option>
+                                    </select>
+                                </td>
+                                <td style="font-weight: 500;">₹8,500</td>
+                                <td><button class="icon-btn"><i class="fa-solid fa-ellipsis"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">#ORD-9019</td>
+                                <td>
+                                    <div style="font-weight: 500; color: var(--text-primary);">Priya Patel</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-tertiary);">priya.p@example.com</div>
+                                </td>
+                                <td>Oct 22, 2026</td>
+                                <td>
+                                    <select class="status-select shipped" onchange="updateStatusColor(this)">
+                                        <option value="new">New Order</option>
+                                        <option value="processing">Packed</option>
+                                        <option value="shipped" selected>Shipped</option>
+                                        <option value="delivered">Delivered</option>
+                                    </select>
+                                </td>
+                                <td style="font-weight: 500;">₹24,000</td>
+                                <td><button class="icon-btn"><i class="fa-solid fa-ellipsis"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">#ORD-9018</td>
+                                <td>
+                                    <div style="font-weight: 500; color: var(--text-primary);">Vikram Singh</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-tertiary);">vikram88@example.com</div>
+                                </td>
+                                <td>Oct 21, 2026</td>
+                                <td>
+                                    <select class="status-select delivered" onchange="updateStatusColor(this)">
+                                        <option value="new">New Order</option>
+                                        <option value="processing">Packed</option>
+                                        <option value="shipped">Shipped</option>
+                                        <option value="delivered" selected>Delivered</option>
+                                    </select>
+                                </td>
+                                <td style="font-weight: 500;">₹12,200</td>
+                                <td><button class="icon-btn"><i class="fa-solid fa-ellipsis"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grid View -->
+                <div class="orders-grid" id="view-grid">
+                    <!-- Cards will be generated via JS based on table rows or can be hardcoded here for demo -->
+                    <div class="table-card" style="padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                            <div>
+                                <h3 style="font-size: 1.1rem; margin-bottom: 4px;">#ORD-9021</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-tertiary);">Oct 24, 2026</p>
+                            </div>
+                            <span style="font-weight: 600;">₹15,000</span>
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <div style="font-weight: 500; color: var(--text-primary);">Aisha Sharma</div>
+                            <div style="font-size: 0.8rem; color: var(--text-tertiary);">aisha@example.com</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 16px;">
+                            <select class="status-select new" onchange="updateStatusColor(this)">
+                                <option value="new" selected>New Order</option>
+                                <option value="processing">Packed</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="delivered">Delivered</option>
+                            </select>
+                            <button class="icon-btn"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-card" style="padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                            <div>
+                                <h3 style="font-size: 1.1rem; margin-bottom: 4px;">#ORD-9020</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-tertiary);">Oct 23, 2026</p>
+                            </div>
+                            <span style="font-weight: 600;">₹8,500</span>
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <div style="font-weight: 500; color: var(--text-primary);">Rohan Gupta</div>
+                            <div style="font-size: 0.8rem; color: var(--text-tertiary);">rohan.g@example.com</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 16px;">
+                            <select class="status-select processing" onchange="updateStatusColor(this)">
+                                <option value="new">New Order</option>
+                                <option value="processing" selected>Packed</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="delivered">Delivered</option>
+                            </select>
+                            <button class="icon-btn"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-card" style="padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                            <div>
+                                <h3 style="font-size: 1.1rem; margin-bottom: 4px;">#ORD-9019</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-tertiary);">Oct 22, 2026</p>
+                            </div>
+                            <span style="font-weight: 600;">₹24,000</span>
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <div style="font-weight: 500; color: var(--text-primary);">Priya Patel</div>
+                            <div style="font-size: 0.8rem; color: var(--text-tertiary);">priya.p@example.com</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 16px;">
+                            <select class="status-select shipped" onchange="updateStatusColor(this)">
+                                <option value="new">New Order</option>
+                                <option value="processing">Packed</option>
+                                <option value="shipped" selected>Shipped</option>
+                                <option value="delivered">Delivered</option>
+                            </select>
+                            <button class="icon-btn"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-card" style="padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                            <div>
+                                <h3 style="font-size: 1.1rem; margin-bottom: 4px;">#ORD-9018</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-tertiary);">Oct 21, 2026</p>
+                            </div>
+                            <span style="font-weight: 600;">₹12,200</span>
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <div style="font-weight: 500; color: var(--text-primary);">Vikram Singh</div>
+                            <div style="font-size: 0.8rem; color: var(--text-tertiary);">vikram88@example.com</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 16px;">
+                            <select class="status-select delivered" onchange="updateStatusColor(this)">
+                                <option value="new">New Order</option>
+                                <option value="processing">Packed</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="delivered" selected>Delivered</option>
+                            </select>
+                            <button class="icon-btn"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        // Status color updating logic
+        function updateStatusColor(selectElement) {
+            selectElement.classList.remove('new', 'processing', 'shipped', 'delivered');
+            selectElement.classList.add(selectElement.value);
+            // Dynamic feedback could go here
+            console.log('Status updated to', selectElement.value);
+        }
+
+        // View toggle logic
+        document.getElementById('btn-table-view').addEventListener('click', function() {
+            this.classList.add('active');
+            document.getElementById('btn-grid-view').classList.remove('active');
+            document.getElementById('view-table').style.display = 'block';
+            document.getElementById('view-grid').classList.remove('active');
+        });
+
+        document.getElementById('btn-grid-view').addEventListener('click', function() {
+            this.classList.add('active');
+            document.getElementById('btn-table-view').classList.remove('active');
+            document.getElementById('view-table').style.display = 'none';
+            document.getElementById('view-grid').classList.add('active');
+        });
+
+        // Filter logic mock
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
