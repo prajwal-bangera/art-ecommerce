@@ -16,27 +16,108 @@
     <style>
         #splash-screen {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; 
-            background-color: #000; z-index: 9999; 
-            display: flex; justify-content: center; align-items: center;
+            background-color: #000; z-index: 99999; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
         }
+        
+        .splash-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .artist-anim {
+            opacity: 0;
+            transform: scale(0.9);
+            animation: fadeInArtist 0.5s ease-out forwards;
+        }
+        
+        @keyframes fadeInArtist {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .painting-arm {
+            animation: paintingArm 0.7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+            transform-origin: 65px 130px;
+        }
+
+        @keyframes paintingArm {
+            0% { transform: rotate(-20deg) translateY(5px); }
+            100% { transform: rotate(15deg) translateY(-10px) translateX(10px); }
+        }
+
+        .canvas-art {
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: drawArt 3s ease-in-out forwards;
+        }
+        
+        @keyframes drawArt {
+            0% { stroke-dashoffset: 200; }
+            100% { stroke-dashoffset: 0; }
+        }
+
         .splash-text {
             color: #fff; 
             font-family: 'Google Sans', 'Product Sans', 'DM Sans', sans-serif; 
-            letter-spacing: 10px; font-weight: 300; text-transform: uppercase; 
-            font-size: clamp(2rem, 5vw, 4rem);
+            letter-spacing: 12px; font-weight: 300; text-transform: uppercase; 
+            font-size: clamp(2rem, 5vw, 3.5rem);
             opacity: 0;
-            transform: translateY(20px);
-            animation: splashTextAnim 2s ease forwards;
+            transform: translateY(15px);
+            animation: splashTextAnim 4s ease forwards;
+            animation-delay: 0.5s; 
         }
+        
         @keyframes splashTextAnim {
-            0% { opacity: 0; transform: translateY(20px); }
-            30% { opacity: 1; transform: translateY(0); }
-            80% { opacity: 1; transform: translateY(0); }
-            100% { opacity: 0; transform: translateY(-20px); }
+            0% { opacity: 0; transform: translateY(15px); }
+            15% { opacity: 1; transform: translateY(0); }
+            85% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-15px); }
         }
     </style>
     <div id="splash-screen">
-        <h1 class="splash-text">ARTBYYUKTI</h1>
+        <div class="splash-content">
+            <!-- Animated Artist Silhouette -->
+            <svg class="artist-anim" viewBox="0 0 200 200" width="220" height="220" xmlns="http://www.w3.org/2000/svg">
+                <!-- Easel Stand -->
+                <line x1="120" y1="180" x2="100" y2="30" stroke="#5D4037" stroke-width="6" stroke-linecap="round"/>
+                <line x1="80" y1="180" x2="100" y2="30" stroke="#5D4037" stroke-width="6" stroke-linecap="round"/>
+                <line x1="100" y1="180" x2="100" y2="30" stroke="#3E2723" stroke-width="4" stroke-linecap="round"/>
+                <line x1="70" y1="150" x2="130" y2="150" stroke="#5D4037" stroke-width="5" stroke-linecap="round"/>
+                <line x1="85" y1="50" x2="115" y2="50" stroke="#5D4037" stroke-width="4" stroke-linecap="round"/>
+                
+                <!-- Canvas -->
+                <rect x="65" y="50" width="70" height="90" fill="#FFF" stroke="#E0E0E0" stroke-width="2" rx="2"/>
+                
+                <!-- Painting appearing on the canvas (Animated) -->
+                <path class="canvas-art" d="M 70 120 C 80 80, 95 100, 105 70 S 125 110, 130 90" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="120" cy="70" r="8" fill="#D4AF37" class="canvas-art" style="stroke-dasharray: 50; animation-delay: 2s;"/>
+                
+                <!-- Artist Silhouette -->
+                <!-- Body -->
+                <path d="M 40 180 C 40 120, 80 125, 80 180 Z" fill="#D4AF37" />
+                <!-- Head -->
+                <circle cx="60" cy="105" r="15" fill="#D4AF37" />
+                <!-- Artist Beret Hat -->
+                <path d="M 45 95 C 45 80, 75 80, 75 95 Z" fill="#AA7C11" />
+                <circle cx="60" cy="83" r="3" fill="#AA7C11" />
+                
+                <!-- Animated Arm and Brush -->
+                <g class="painting-arm">
+                    <!-- Arm -->
+                    <path d="M 60 125 Q 85 110, 100 115" fill="none" stroke="#D4AF37" stroke-width="11" stroke-linecap="round"/>
+                    <!-- Hand -->
+                    <circle cx="102" cy="116" r="6" fill="#D4AF37" />
+                    <!-- Brush Handle -->
+                    <line x1="95" y1="125" x2="115" y2="95" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Brush Tip (Gold Paint) -->
+                    <line x1="115" y1="95" x2="122" y2="85" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+                </g>
+            </svg>
+            
+            <h1 class="splash-text">ARTBYYUKTII</h1>
+        </div>
     </div>
 
     <script>
@@ -48,7 +129,7 @@
             sessionStorage.setItem('splashShown', 'true');
             document.body.style.overflow = 'hidden';
             
-            // Wait for CSS animation to finish (2 seconds) then fade out background
+            // Wait for CSS animation to finish (4 seconds) then fade out background
             setTimeout(() => {
                 const splash = document.getElementById('splash-screen');
                 if (splash) {
@@ -58,7 +139,7 @@
                     document.body.style.overflow = 'auto'; // Re-enable scroll
                     setTimeout(() => splash.remove(), 800);
                 }
-            }, 2200);
+            }, 4200);
         }
     </script>
 
@@ -79,26 +160,45 @@
         </div>
         <div class="header-bottom">
             <a href="#" class="logo">
-                <span class="logo-text" style="font-family: 'Google Sans', 'Product Sans', 'DM Sans', sans-serif; letter-spacing: 2px; font-weight: bold; text-transform: uppercase; font-size: 2.2rem;">ARTBYYUKTI</span>
+                <span class="logo-text" style="font-family: 'Dancing Script', 'Brush Script MT', cursive; font-weight: bold; font-size: 2.6rem;">artbyyuktii</span>
             </a>
             <nav class="nav-menu" id="nav-menu">
                 <ul class="nav-links" style="font-family: 'Google Sans', 'Product Sans', 'DM Sans', sans-serif; font-size: 1.25rem;">
                     <li><a href="#home">Home</a></li>
                     <li><a href="originals.html">Originals</a></li>
-                    <li><a href="#gallery">Fridge Magnets</a></li>
+                    <li><a href="#gallery">Prints</a></li>
                     <li><a href="#about">About Me</a></li>
-                    <li><a href="#contact">Contact Me</a></li>
+                    <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
+            <div class="menu-icon" id="menu-icon">
+                <i class="fas fa-bars"></i>
+            </div>
         </div>
     </header>
 
+    <!-- Mobile Sidebar -->
+    <div class="mobile-sidebar" id="mobile-sidebar">
+        <div class="sidebar-header">
+            <span class="logo-text" style="font-family: 'Dancing Script', 'Brush Script MT', cursive; font-weight: bold; font-size: 2rem;">artbyyuktii</span>
+            <div class="close-sidebar" id="close-sidebar"><i class="fas fa-times"></i></div>
+        </div>
+        <ul class="mobile-nav-links" style="font-family: 'Google Sans', 'Product Sans', 'DM Sans', sans-serif;">
+            <li><a href="#home" class="mobile-link">Home</a></li>
+            <li><a href="originals.html" class="mobile-link">Originals</a></li>
+            <li><a href="#gallery" class="mobile-link">Prints</a></li>
+            <li><a href="#about" class="mobile-link">About Me</a></li>
+            <li><a href="#contact" class="mobile-link">Contact</a></li>
+        </ul>
+    </div>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
     <!-- Banner / Hero Section -->
     <section class="banner" id="home">
-        <img src="image_copy.png" alt="Banner Background" class="banner-bg">
+        <img src="image copy.png" alt="Banner Background" class="banner-bg">
         <div class="banner-overlay" style="background: rgba(0,0,0,0.15);"></div>
         <div class="banner-content" style="font-family: 'Google Sans', 'Product Sans', 'DM Sans', sans-serif; text-align: center; max-width: 1000px;">
-            <h1 style="font-size: clamp(3rem, 6vw, 6rem); letter-spacing: 6px; font-weight: normal; margin-bottom: 0.5rem; text-transform: uppercase; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.2);">ARTBYYUKTI</h1>
+            <h1 style="font-size: clamp(3rem, 6vw, 6rem); letter-spacing: 6px; font-weight: normal; margin-bottom: 0.5rem; text-transform: uppercase; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.2);">ARTBYYUKTII</h1>
             <p style="font-size: clamp(1.2rem, 2vw, 1.8rem); letter-spacing: 2px; margin-bottom: 3rem; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.2);">Oil Paintings</p>
             <div class="banner-btns" style="display: flex; justify-content: center;">
                 <a href="originals.html" class="btn-black-pill">ORIGINALS</a>
@@ -122,42 +222,10 @@
         </div>
     </section>
 
-    <!-- Shop Slider Section -->
-    <section class="shop-slider-section">
-        <div class="slider-track" id="shop-slider-track">
-            <!-- Slide 1 -->
-            <div class="slide">
-                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Vector Art 1" class="slide-bg">
-                <div class="slide-overlay">
-                    <h2>Exclusive Canvas Prints</h2>
-                    <a href="#shop" class="shop-now-btn">SHOP NOW</a>
-                </div>
-            </div>
-            <!-- Slide 2 -->
-            <div class="slide">
-                <img src="https://images.unsplash.com/photo-1549887552-cb1071d3e5ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Vector Art 2" class="slide-bg">
-                <div class="slide-overlay">
-                    <h2>Modern Minimalist Collection</h2>
-                    <a href="#shop" class="shop-now-btn">SHOP NOW</a>
-                </div>
-            </div>
-            <!-- Slide 3 -->
-            <div class="slide">
-                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Vector Art 3" class="slide-bg">
-                <div class="slide-overlay">
-                    <h2>Limited Edition Gold Series</h2>
-                    <a href="#shop" class="shop-now-btn">SHOP NOW</a>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Originals Section -->
     <section class="originals-section" id="originals">
         <h2 class="section-title text-center" style="margin-bottom: 1.5rem;">My Collection</h2>
-        <p style="text-align: center; max-width: 900px; margin: 0 auto 3rem; color: var(--text-muted); font-size: 1.05rem; line-height: 1.6;">
-            I am a professional oil painter and illustrator whose work explores deep and meaningful themes, highlighting the connection between nature, emotion, and the quiet beauty of everyday life. Having lived and worked across Europe, including France and Austria, I draw inspiration from diverse cultures and landscapes. In a fast-paced world, my art offers moments of solace, reflection, and timeless visual poetry.
-        </p>
         
         <div class="originals-grid">
             <!-- Card 1 -->
@@ -243,6 +311,7 @@
                     <button class="add-to-cart-btn">ADD TO CART</button>
                 </div>
             </div>
+            
         </div>
 
         <div class="originals-footer">
@@ -265,11 +334,7 @@
                 <h3>Email</h3>
                 <p>art@yuktii.com</p>
             </div>
-            <div class="contact-card">
-                <i class="fa-solid fa-location-dot"></i>
-                <h3>Studio</h3>
-                <p>123 Creative Lane, Art District<br>Mumbai, India</p>
-            </div>
+
         </div>
     </section>
 
@@ -355,3 +420,4 @@
     <script src="script.js?v=1784402729693"></script>
 </body>
 </html>
+

@@ -1281,3 +1281,94 @@ body {
 .search-result-info h4 { margin: 0; font-size: 0.9rem; font-weight: 500; }
 .search-result-info p { margin: 4px 0 0; font-size: 0.8rem; color: #666; }
 .search-no-results { padding: 16px; text-align: center; color: #666; font-size: 0.9rem; }
+
+/* --- Mobile Menu & Sidebar --- */
+.menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #000;
+}
+
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100vh;
+    background-color: #fff;
+    z-index: 10000;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+    transition: right 0.3s ease;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-sidebar.active {
+    right: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.close-sidebar {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #000;
+}
+
+.mobile-nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0;
+}
+
+.mobile-nav-links li a {
+    color: #000;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 900px) {
+    .nav-menu {
+        display: none !important;
+    }
+    .menu-icon {
+        display: block;
+    }
+}
+
+/* User Overrides */
+.section-title {
+    text-align: center !important;
+}
+
+.animated-footer {
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%) !important;
+}

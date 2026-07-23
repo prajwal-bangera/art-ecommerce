@@ -22,21 +22,38 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
 
 document.addEventListener('DOMContentLoaded', () => {
     const menuIcon = document.getElementById('menu-icon');
-    const navMenu = document.getElementById('nav-menu');
+    const mobileSidebar = document.getElementById('mobile-sidebar');
+    const closeSidebar = document.getElementById('close-sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
     const header = document.getElementById('header');
 
-    if (menuIcon && navMenu) {
+    if (menuIcon && mobileSidebar) {
         menuIcon.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            menuIcon.classList.toggle('active');
+            mobileSidebar.classList.add('active');
+            sidebarOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
         });
 
-        // Close menu when clicking outside
-        document.addEventListener('click', (event) => {
-            if (!menuIcon.contains(event.target) && !navMenu.contains(event.target)) {
-                navMenu.classList.remove('active');
-                menuIcon.classList.remove('active');
-            }
+        closeSidebar.addEventListener('click', () => {
+            mobileSidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            mobileSidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // Close sidebar when a mobile link is clicked
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileSidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
         });
     }
 
