@@ -1478,3 +1478,8 @@ body {
 .coming-soon-modal-overlay.active .coming-soon-modal-content {
     transform: translateY(0);
 }
+
+/* --- Increased Logo Size --- */
+.logo-text {
+    font-size: 3.6rem !important;
+}
