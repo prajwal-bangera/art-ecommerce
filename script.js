@@ -403,4 +403,50 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Coming Soon Modal Logic
+    let comingSoonModal = document.getElementById('coming-soon-modal');
+    
+    // Create the modal dynamically if it doesn't exist so it works on all pages
+    if (!comingSoonModal) {
+        comingSoonModal = document.createElement('div');
+        comingSoonModal.className = 'coming-soon-modal-overlay';
+        comingSoonModal.id = 'coming-soon-modal';
+        comingSoonModal.innerHTML = `
+            <div class="coming-soon-modal-content">
+                <h2 style="font-family: 'Dancing Script', cursive; font-size: 3rem; margin-bottom: 0.5rem;">Coming Soon</h2>
+                <p style="font-family: 'Google Sans', sans-serif; font-size: 1.2rem;">Prints will be available shortly. Stay tuned!</p>
+            </div>
+        `;
+        document.body.appendChild(comingSoonModal);
+    }
+
+    const printsLinks = document.querySelectorAll('a[href*="gallery"]');
+
+    if (comingSoonModal) {
+        let timeoutId;
+
+        printsLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault(); // Prevent scrolling to #gallery
+                comingSoonModal.classList.add('active');
+                
+                // Clear any existing timeout
+                clearTimeout(timeoutId);
+                
+                // Auto close after 2 seconds
+                timeoutId = setTimeout(() => {
+                    comingSoonModal.classList.remove('active');
+                }, 2000);
+            });
+        });
+
+        // Close when clicking outside the modal content
+        comingSoonModal.addEventListener('click', (e) => {
+            if (e.target === comingSoonModal) {
+                comingSoonModal.classList.remove('active');
+                clearTimeout(timeoutId);
+            }
+        });
+    }
 });
